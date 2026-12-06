@@ -31,6 +31,36 @@ npm run dev        # start the dev server at http://localhost:5173
 
 CI runs lint, format check, typecheck, tests and build on every pull request and on pushes to `main`.
 
+## Supabase
+
+The database schema lives in `supabase/migrations/` and is applied with the Supabase CLI. Use the CLI for schema changes, not the SQL Editor, so the repo and the database stay in sync. Running the same migration both ways fails because the tables already exist.
+
+### One-time setup
+
+1. Install the CLI. On macOS: `brew install supabase/tap/supabase`. On Windows: `scoop bucket add supabase https://github.com/supabase/scoop-bucket.git` then `scoop install supabase`. Or run any command through npx, for example `npx supabase --version`.
+2. Sign in: `supabase login` (opens the browser).
+3. Link this folder to your project: `supabase link --project-ref <project-ref>`. The ref is the part before `.supabase.co` in your project URL, also under Project Settings > General. It asks for the database password.
+4. Copy `.env.example` to `.env.local` and fill in `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` from Project Settings > API. `.env.local` is gitignored.
+
+### Apply migrations
+
+```bash
+supabase db push --dry-run   # show which migrations would run
+supabase db push             # apply them to the linked project
+```
+
+Run `supabase db push` again whenever a new file lands in `supabase/migrations/`. It only applies the ones not yet run.
+
+### Add a migration
+
+```bash
+supabase migration new <name>   # creates supabase/migrations/<timestamp>_<name>.sql
+```
+
+### Current schema
+
+- `public.profiles`: one row per user, keyed to `auth.users(id)`. Created empty by a trigger on sign-up and filled in by onboarding. Row level security lets each user read and update only their own row.
+
 ## Folder structure
 
 ```
@@ -40,6 +70,9 @@ src/
   stores/       Zustand stores
   lib/          helpers and API clients
   test/         test setup
+supabase/
+  config.jsonc  Supabase CLI config
+  migrations/   SQL migrations, applied with `supabase db push`
 ```
 
 Tests live next to the code they test as `*.test.ts(x)`.
