@@ -61,6 +61,17 @@ supabase migration new <name>   # creates supabase/migrations/<timestamp>_<name>
 
 - `public.profiles`: one row per user, keyed to `auth.users(id)`. Created empty by a trigger on sign-up and filled in by onboarding. Row level security lets each user read and update only their own row.
 
+## Deployment
+
+The app is hosted on [Vercel](https://vercel.com) (free Hobby plan) over HTTPS, which the camera and WebRTC features need. `vercel.json` holds the config: Vite build, a fallback to `index.html` so client-side routes load, long caching for hashed assets, and a `Permissions-Policy` header that lets the app itself use the camera and microphone.
+
+- Every push to `main` deploys to production.
+- Every pull request gets its own preview URL, posted on the PR by the Vercel bot.
+
+Environment variables are set in Vercel under Project Settings > Environment Variables, not in the repo: `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` (same values as `.env.local`). Vite bakes them in at build time, so redeploy after changing them.
+
+The production URL must also be listed in Supabase under Authentication > URL Configuration (Site URL and Redirect URLs), or sign-up confirmation emails link to the wrong place.
+
 ## Folder structure
 
 ```
