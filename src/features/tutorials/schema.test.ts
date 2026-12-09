@@ -18,7 +18,7 @@ const frontBangs = (): TutorialInput => ({
       cutting_technique: null,
       elevation_angle: null,
       over_direction: 'none',
-      dampness_state: 'damp',
+      dampness_state: ['damp'],
       common_mistakes: ['Soaking the hair, which hides shrinkage'],
       verification_criteria: ['Hair is evenly damp from root to tip'],
     },
@@ -33,7 +33,7 @@ const frontBangs = (): TutorialInput => ({
       cutting_technique: null,
       elevation_angle: null,
       over_direction: 'none',
-      dampness_state: 'damp',
+      dampness_state: ['damp', 'dry'],
       common_mistakes: ['Making the triangle too deep'],
       verification_criteria: ['Triangle edges line up with the outer brows'],
     },
@@ -47,7 +47,7 @@ const frontBangs = (): TutorialInput => ({
       cutting_technique: 'blunt',
       elevation_angle: 0,
       over_direction: 'none',
-      dampness_state: 'damp',
+      dampness_state: ['damp', 'dry'],
       common_mistakes: ['Pulling the hair tight, so it springs up shorter'],
       verification_criteria: ['Line sits level across both brows'],
     },
@@ -103,6 +103,22 @@ describe('Tutorial schema', () => {
       const input = frontBangs()
       input.steps[2].elevation_angle = bad
       expect(issuePaths(input)).toEqual(['steps.2.elevation_angle'])
+    }
+  })
+
+  it('lets a step work damp or dry', () => {
+    const tutorial = Tutorial.parse(frontBangs())
+    expect(tutorial.steps[2].dampness_state).toEqual(['damp', 'dry'])
+    const dryOnly = frontBangs()
+    dryOnly.steps[2].dampness_state = ['dry']
+    expect(issuePaths(dryOnly)).toEqual([])
+  })
+
+  it('rejects empty or repeated dampness states', () => {
+    for (const bad of [[], ['damp', 'damp'], 'damp']) {
+      const input = frontBangs() as unknown as { steps: Record<string, unknown>[] }
+      input.steps[2].dampness_state = bad
+      expect(issuePaths(input)).toEqual(['steps.2.dampness_state'])
     }
   })
 

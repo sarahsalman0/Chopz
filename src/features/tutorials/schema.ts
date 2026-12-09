@@ -119,7 +119,15 @@ export const TutorialStep = z.object({
   /** null when the step does not lift a section. */
   elevation_angle: ElevationAngle.nullable(),
   over_direction: OverDirection,
-  dampness_state: DampnessState,
+  /**
+   * Hair states this step works in. The user picks dry or damp for the
+   * session; a step whose list leaves out that choice is skipped (e.g. a
+   * "dampen the hair" step lists only damp). First entry is the default.
+   */
+  dampness_state: z
+    .array(DampnessState)
+    .min(1)
+    .refine((states) => new Set(states).size === states.length, 'list each state once'),
   common_mistakes: nonEmptyList,
   verification_criteria: nonEmptyList,
   /** Modes the step applies to. Omitted means both. */
