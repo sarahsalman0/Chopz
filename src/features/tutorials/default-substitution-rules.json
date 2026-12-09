@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "rules": [
+    {
+      "id": "thinning-shears-to-point-cut",
+      "description": "No thinning shears: texturize with deep vertical point-cutting using standard shears (FR-04).",
+      "missing_tool": "thinning_shears",
+      "replacement": {
+        "required_tool": "haircutting_shears",
+        "cutting_technique": "point_cut",
+        "instruction": "Hold the section between two fingers and snip straight up into the ends with the tips of your shears, about 1 cm deep, moving across the section.",
+        "common_mistakes": [
+          "Cutting across the hair instead of into it, which leaves a blunt line"
+        ],
+        "verification_criteria": ["Ends look soft and broken up, with no straight line"]
+      }
+    },
+    {
+      "id": "razor-to-slide-cut",
+      "description": "No feather razor: use downward slide-cutting with standard shears (FR-04).",
+      "missing_tool": "feather_razor",
+      "replacement": {
+        "required_tool": "haircutting_shears",
+        "cutting_technique": "slide_cut",
+        "instruction": "Open your shears slightly and glide them down the outside of the section toward the ends without closing the blades.",
+        "common_mistakes": ["Closing the blades while sliding, which chops out a chunk"],
+        "verification_criteria": ["The section tapers gradually toward the ends"]
+      }
+    },
+    {
+      "id": "clips-to-ponytails-self-cut",
+      "description": "Self-Cut without clips: section with hair elastics in ponytails instead (FR-04).",
+      "missing_tool": "sectioning_clips",
+      "applies_when": { "modes": ["self_cut"] },
+      "replacement": {
+        "required_tool": "hair_elastics",
+        "instruction": "Instead of clipping sections, gather each section into its own ponytail with a hair elastic, drawing it forward so you can see it in the mirror."
+      }
+    },
+    {
+      "id": "clips-to-elastics",
+      "description": "No clips (any mode): hold sections out of the way with hair elastics.",
+      "missing_tool": "sectioning_clips",
+      "replacement": {
+        "required_tool": "hair_elastics",
+        "instruction": "Instead of clipping sections, twist each section and secure it with a hair elastic."
+      }
+    },
+    {
+      "id": "tail-comb-to-wide-comb",
+      "description": "No tail comb: part with the end tooth of a standard comb (FR-04).",
+      "missing_tool": "tail_comb",
+      "replacement": {
+        "required_tool": "wide_tooth_comb",
+        "instruction": "Use the last tooth at the end of your comb to draw the parting line."
+      }
+    },
+    {
+      "id": "tail-comb-to-fingers",
+      "description": "No comb at all: part with a fingertip (FR-04).",
+      "missing_tool": "tail_comb",
+      "replacement": {
+        "required_tool": null,
+        "instruction": "Draw the parting line along your scalp with the tip of your index finger, then smooth each side flat with your palm."
+      }
+    }
+  ]
+}
