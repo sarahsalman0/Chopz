@@ -1,0 +1,167 @@
+{
+  "schema_version": 1,
+  "id": "front-bangs",
+  "style": "front_bangs",
+  "title": "Front Bangs",
+  "summary": "A straight fringe that sits at or just below the eyebrows. You will cut it about 2 cm longer than you want first, then take it down slowly once you can see how it falls.",
+  "steps": [
+    {
+      "id": "detangle",
+      "phase": "preparation",
+      "title": "Comb out the front",
+      "instruction": "Start with clean hair that has no product in it. Comb the front of the hair straight down until there are no knots. Wavy or curly hair is easier to judge dry, so cut it dry if you can.",
+      "section_name": "Front hairline",
+      "required_tool": "wide_tooth_comb",
+      "cutting_technique": null,
+      "elevation_angle": null,
+      "over_direction": "none",
+      "dampness_state": ["dry", "damp"],
+      "common_mistakes": [
+        "Cutting over styling product or hair that was slept on, so it falls differently once washed"
+      ],
+      "verification_criteria": ["The comb runs through the front without catching"]
+    },
+    {
+      "id": "dampen",
+      "phase": "preparation",
+      "title": "Dampen the front",
+      "instruction": "Mist the front of the hair until it is evenly damp, not dripping. Wet hair stretches, so it will dry shorter than it looks now. That is why the first cut leaves extra length.",
+      "section_name": "Front hairline",
+      "required_tool": "spray_bottle",
+      "cutting_technique": null,
+      "elevation_angle": null,
+      "over_direction": "none",
+      "dampness_state": ["damp"],
+      "only_if_cutting": ["damp"],
+      "common_mistakes": ["Soaking the hair, which makes it stretch more and dry much shorter"],
+      "verification_criteria": [
+        "The hair is damp all the way from the roots to the ends",
+        "No water is dripping into your eyes"
+      ]
+    },
+    {
+      "id": "part-triangle",
+      "phase": "sectioning",
+      "title": "Part the fringe triangle",
+      "instruction": "Find the point on top of the head where it starts to curve down toward the forehead. From there, part a line down to the outer end of each eyebrow, making a triangle. Comb the triangle forward over the face and clip all other hair back, out of the way.",
+      "section_name": "Fringe triangle",
+      "required_tool": "tail_comb",
+      "supporting_tools": ["sectioning_clips"],
+      "cutting_technique": null,
+      "elevation_angle": null,
+      "over_direction": "forward",
+      "dampness_state": ["dry", "damp"],
+      "common_mistakes": [
+        "Starting the triangle too far back, which makes the fringe thick and heavy",
+        "Making the triangle wider than the eyebrows, so the bangs spill into the side hair"
+      ],
+      "verification_criteria": [
+        "The two corners of the triangle line up with the outer ends of the eyebrows",
+        "The parting lines are clean and match on both sides",
+        "All hair outside the triangle is clipped away"
+      ]
+    },
+    {
+      "id": "cut-center-guide",
+      "phase": "fringe",
+      "title": "Cut the center guide",
+      "instruction": "Look straight ahead with your chin level and your face relaxed. Take a strip about 2 cm wide from the middle of the triangle and comb it straight down flat against the forehead. Hold it lightly between your index and middle fingers, and slide your fingers down until they sit just above where you want to cut. Cut below your fingers in small snips, about 2 cm longer than where you want the bangs to finish, which is usually around the bridge of the nose.",
+      "section_name": "Center of the fringe",
+      "required_tool": "haircutting_shears",
+      "supporting_tools": ["tail_comb"],
+      "cutting_technique": "blunt",
+      "elevation_angle": 0,
+      "over_direction": "none",
+      "dampness_state": ["damp", "dry"],
+      "common_mistakes": [
+        "Pulling the hair tight, so it springs up shorter than you meant",
+        "Raising your eyebrows or tilting your head while you cut, which moves the line",
+        "Cutting to the final length straight away instead of leaving extra"
+      ],
+      "verification_criteria": [
+        "The center strip hangs about 2 cm below where you want it to end",
+        "The cut edge is straight across"
+      ]
+    },
+    {
+      "id": "cut-sides-to-guide",
+      "phase": "fringe",
+      "title": "Match the sides to the guide",
+      "instruction": "Comb down the hair on one side of the triangle together with a little of the center strip, so you can see the cut edge. Hold it flat with no pulling and cut it level with the center, in small snips. Then do the same on the other side.",
+      "section_name": "Left and right of the fringe",
+      "required_tool": "haircutting_shears",
+      "supporting_tools": ["tail_comb"],
+      "cutting_technique": "blunt",
+      "elevation_angle": 0,
+      "over_direction": "none",
+      "dampness_state": ["damp", "dry"],
+      "common_mistakes": [
+        "Not picking up some of the center strip, so there is nothing to match",
+        "Cutting the outer corners shorter than the center, which makes the fringe curve up at the sides"
+      ],
+      "verification_criteria": [
+        "The whole fringe sits at one even length across the forehead",
+        "Both outer corners are the same length"
+      ]
+    },
+    {
+      "id": "dry-and-check",
+      "phase": "fringe",
+      "title": "Dry the fringe and check the length",
+      "instruction": "Blow-dry the fringe straight down, or let it dry fully. Look at where it sits now that it has shrunk. If you still want it shorter, repeat the last two steps, taking off no more than about 0.5 cm at a time.",
+      "section_name": "Whole fringe",
+      "required_tool": null,
+      "cutting_technique": null,
+      "elevation_angle": null,
+      "over_direction": "none",
+      "dampness_state": ["dry"],
+      "only_if_cutting": ["damp"],
+      "common_mistakes": [
+        "Judging the length while the hair is still damp",
+        "Taking off a lot at once instead of small amounts"
+      ],
+      "verification_criteria": ["The fringe is fully dry before you decide on any more cutting"]
+    },
+    {
+      "id": "soften-edge",
+      "phase": "texturizing",
+      "title": "Soften the edge",
+      "instruction": "Hold a small piece of the fringe between your fingers with the ends showing below. Point the tips of your shears straight up into the ends and make tiny snips, no deeper than about 0.5 cm. Move across the whole fringe. This makes the edge look softer and hides small uneven bits.",
+      "section_name": "Edge of the fringe",
+      "required_tool": "haircutting_shears",
+      "cutting_technique": "point_cut",
+      "elevation_angle": 0,
+      "over_direction": "none",
+      "dampness_state": ["dry"],
+      "common_mistakes": [
+        "Snipping too deep, which leaves gaps",
+        "Closing the shears across the hair instead of pointing into it, which makes a new hard line"
+      ],
+      "verification_criteria": [
+        "The edge looks soft rather than a hard line",
+        "There are no gaps or holes in the fringe"
+      ]
+    },
+    {
+      "id": "final-check",
+      "phase": "cross_checking",
+      "title": "Final check",
+      "instruction": "Take out the clips and comb everything into place. Look straight ahead with your chin level and check the fringe from the front, then turn your head a little to each side. Shake the fringe loose with your fingers and check again, since this is how it will look day to day.",
+      "section_name": "Whole fringe",
+      "required_tool": "tail_comb",
+      "cutting_technique": null,
+      "elevation_angle": null,
+      "over_direction": "none",
+      "dampness_state": ["dry"],
+      "common_mistakes": [
+        "Checking with your head tilted, which makes a straight fringe look crooked",
+        "Fixing small differences again and again until the fringe is too short"
+      ],
+      "verification_criteria": [
+        "The fringe looks level when your head is straight",
+        "Both sides blend into the side hair",
+        "It sits at the length you wanted, at or just below the eyebrows"
+      ]
+    }
+  ]
+}
