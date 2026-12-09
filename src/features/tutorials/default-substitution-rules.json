@@ -31,7 +31,9 @@
       "id": "clips-to-ponytails-self-cut",
       "description": "Self-Cut without clips: section with hair elastics in ponytails instead (FR-04).",
       "missing_tool": "sectioning_clips",
-      "applies_when": { "modes": ["self_cut"] },
+      "applies_when": {
+        "modes": ["self_cut"]
+      },
       "replacement": {
         "required_tool": "hair_elastics",
         "instruction": "Instead of clipping sections, gather each section into its own ponytail with a hair elastic, drawing it forward so you can see it in the mirror."
@@ -62,6 +64,33 @@
       "replacement": {
         "required_tool": null,
         "instruction": "Draw the parting line along your scalp with the tip of your index finger, then smooth each side flat with your palm."
+      }
+    },
+    {
+      "id": "wide-comb-to-tail-comb",
+      "description": "No wide-tooth comb: detangle gently with the fine comb, starting at the ends.",
+      "missing_tool": "wide_tooth_comb",
+      "replacement": {
+        "required_tool": "tail_comb",
+        "instruction": "Detangle with your fine comb, starting at the ends and working up in short strokes so you don't pull."
+      }
+    },
+    {
+      "id": "wide-comb-to-fingers",
+      "description": "No comb at all: detangle with fingers.",
+      "missing_tool": "wide_tooth_comb",
+      "replacement": {
+        "required_tool": null,
+        "instruction": "Work through any knots with your fingers, starting at the ends, then smooth the hair flat with your palm."
+      }
+    },
+    {
+      "id": "spray-bottle-to-wet-hands",
+      "description": "No spray bottle: dampen with wet hands.",
+      "missing_tool": "spray_bottle",
+      "replacement": {
+        "required_tool": null,
+        "instruction": "Wet your hands under the tap, shake off the drips, and smooth them over the hair until it feels damp. Repeat if it starts to dry."
       }
     }
   ]

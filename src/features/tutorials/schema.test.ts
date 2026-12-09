@@ -122,6 +122,14 @@ describe('Tutorial schema', () => {
     }
   })
 
+  it('can limit a step to one dampness choice', () => {
+    const input = frontBangs()
+    input.steps[0].only_if_cutting = ['damp']
+    expect(Tutorial.parse(input).steps[0].only_if_cutting).toEqual(['damp'])
+    input.steps[0].only_if_cutting = []
+    expect(issuePaths(input)).toEqual(['steps.0.only_if_cutting'])
+  })
+
   it('rejects steps out of phase order', () => {
     const input = frontBangs()
     input.steps.reverse()
@@ -146,10 +154,17 @@ describe('Tutorial schema', () => {
 })
 
 describe('Tool substitution rules', () => {
-  it('ships valid default rules covering the FR-04 cases', () => {
+  it('ships valid default rules covering the FR-04 cases and prep tools', () => {
     const missing = new Set(defaultSubstitutionRules.rules.map((r) => r.missing_tool))
     expect(missing).toEqual(
-      new Set(['thinning_shears', 'feather_razor', 'sectioning_clips', 'tail_comb']),
+      new Set([
+        'thinning_shears',
+        'feather_razor',
+        'sectioning_clips',
+        'tail_comb',
+        'wide_tooth_comb',
+        'spray_bottle',
+      ]),
     )
   })
 

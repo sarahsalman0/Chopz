@@ -99,6 +99,10 @@ const id = z
   .regex(/^[a-z0-9]+(?:[-_][a-z0-9]+)*$/, 'use lowercase letters, digits, - or _')
 const text = z.string().trim().min(1)
 const nonEmptyList = z.array(text).min(1)
+const dampnessList = z
+  .array(DampnessState)
+  .min(1)
+  .refine((states) => new Set(states).size === states.length, 'list each state once')
 
 // ---------------------------------------------------------------------------
 // Tutorial step (FR-07 metadata)
@@ -120,14 +124,18 @@ export const TutorialStep = z.object({
   elevation_angle: ElevationAngle.nullable(),
   over_direction: OverDirection,
   /**
-   * Hair states this step works in. The user picks dry or damp for the
-   * session; a step whose list leaves out that choice is skipped (e.g. a
-   * "dampen the hair" step lists only damp). First entry is the default.
+   * States the hair can be in during this step, e.g. ["damp", "dry"] for a
+   * cut that works either way. First entry is the default.
    */
-  dampness_state: z
-    .array(DampnessState)
-    .min(1)
-    .refine((states) => new Set(states).size === states.length, 'list each state once'),
+  dampness_state: dampnessList,
+  /**
+   * The user picks dry or damp for the whole cut. If set, the step only
+   * shows for those choices: "dampen the hair" is only_if_cutting ["damp"].
+   * The hair can still change state mid-cut (a damp cut is dried before the
+   * final check), which is why this is separate from dampness_state.
+   * Omitted means the step always shows.
+   */
+  only_if_cutting: dampnessList.optional(),
   common_mistakes: nonEmptyList,
   verification_criteria: nonEmptyList,
   /** Modes the step applies to. Omitted means both. */
