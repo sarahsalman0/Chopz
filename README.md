@@ -72,6 +72,8 @@ Environment variables are set in Vercel under Project Settings > Environment Var
 
 The production URL must also be listed in Supabase under Authentication > URL Configuration (Site URL and Redirect URLs), or sign-up confirmation emails link to the wrong place.
 
+Sign-up, log in and log out use Supabase Auth with email and password (`src/stores/useAuthStore.ts`). In Supabase under Authentication > URL Configuration, set Site URL to `https://chopz.vercel.app` and add `https://chopz.vercel.app/**` and `http://localhost:5173/**` to Redirect URLs. If Authentication > Sign In / Providers > Email has "Confirm email" on, new users must click the emailed link before they can log in; the app tells them so.
+
 ## Colours
 
 Colour design tokens live in `src/styles/tokens.css`, in two layers:
