@@ -26,7 +26,8 @@ const frontBangs = (): TutorialInput => ({
       id: 'part-triangle',
       phase: 'sectioning',
       title: 'Part the fringe triangle',
-      instruction: 'Part a triangle from the crown point to each outer brow. (The wider the section, the thicker the bangs will be!)',
+      instruction:
+        'Part a triangle from the crown point to each outer brow. (The wider the section, the thicker the bangs will be!)',
       section_name: 'Fringe triangle',
       required_tool: 'tail_comb',
       supporting_tools: ['sectioning_clips'],

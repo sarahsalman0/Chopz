@@ -25,7 +25,7 @@ function contrast(a: string, b: string): number {
 }
 
 const backgrounds = ['bg', 'surface', 'surface-alt', 'surface-neutral', 'border']
-const textTokens = ['text', 'text-muted', 'accent']
+const textTokens = ['text', 'text-muted']
 
 describe('colour tokens', () => {
   it.each(textTokens.flatMap((fg) => backgrounds.map((bg) => [fg, bg])))(
@@ -35,8 +35,11 @@ describe('colour tokens', () => {
     },
   )
 
-  it('on-accent on accent meets WCAG AA (4.5:1)', () => {
-    expect(contrast('on-accent', 'accent')).toBeGreaterThanOrEqual(4.5)
+  it.each([
+    ['on-accent', 'accent'],
+    ['on-accent-alt', 'accent-alt'],
+  ])('%s on %s meets WCAG AA (4.5:1)', (fg, bg) => {
+    expect(contrast(fg, bg)).toBeGreaterThanOrEqual(4.5)
   })
 
   it('main text meets WCAG AAA (7:1) on the page background', () => {

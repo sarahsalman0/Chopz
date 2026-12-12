@@ -20,11 +20,12 @@
   --color-tussie-mussie: #f1cade;
   --color-mega-metal-mecha: #dac5c6;
 
+  --color-rosy-brown: #bc8f8f;
+  --color-pale-violet-red: #db7093;
+
   /* Darker shades added for readable text; the swatches are too light for it */
   --color-espresso: #2e2725;
   --color-smoky-mauve: #5c5350;
-  --color-berry: #8a1f4f;
-  --color-white: #ffffff;
 }
 
 @theme inline {
@@ -39,6 +40,10 @@
   --color-text: var(--color-espresso);
   --color-text-muted: var(--color-smoky-mauve);
 
-  --color-accent: var(--color-berry);
-  --color-on-accent: var(--color-white);
+  /* Accents are fills (buttons, chips, highlights), not text colours: they are
+     too light to read on the pinks. Put on-accent text on top of them. */
+  --color-accent: var(--color-pale-violet-red);
+  --color-on-accent: var(--color-espresso);
+  --color-accent-alt: var(--color-rosy-brown);
+  --color-on-accent-alt: var(--color-espresso);
 }
