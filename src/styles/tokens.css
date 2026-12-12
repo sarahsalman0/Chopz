@@ -1,0 +1,44 @@
+/*
+ * Colour design tokens.
+ *
+ * Two layers:
+ *   1. Palette: the raw brand colours, named after the swatches.
+ *   2. Semantic tokens: what each colour is for (background, text, accent...).
+ *      Components only use the semantic tokens, e.g. `bg-bg text-text`.
+ *
+ * To change the look later, edit the hex values in the palette, or point a
+ * semantic token at a different palette colour. Nothing else needs to change.
+ * src/styles/tokens.test.ts checks that text stays readable (WCAG AA 4.5:1).
+ */
+
+@theme {
+  /* 1. Palette (brand swatches) */
+  --color-gotham: #7c7470;
+  --color-lip-gloss: #decdc7;
+  --color-blowing-kisses: #f5dbdd;
+  --color-ballerina: #f6d2e1;
+  --color-tussie-mussie: #f1cade;
+  --color-mega-metal-mecha: #dac5c6;
+
+  /* Darker shades added for readable text; the swatches are too light for it */
+  --color-espresso: #2e2725;
+  --color-smoky-mauve: #5c5350;
+  --color-berry: #8a1f4f;
+  --color-white: #ffffff;
+}
+
+@theme inline {
+  /* 2. Semantic tokens: use these in components */
+  --color-bg: var(--color-blowing-kisses);
+  --color-surface: var(--color-ballerina);
+  --color-surface-alt: var(--color-tussie-mussie);
+  --color-surface-neutral: var(--color-lip-gloss);
+  --color-border: var(--color-mega-metal-mecha);
+  --color-border-strong: var(--color-gotham);
+
+  --color-text: var(--color-espresso);
+  --color-text-muted: var(--color-smoky-mauve);
+
+  --color-accent: var(--color-berry);
+  --color-on-accent: var(--color-white);
+}
