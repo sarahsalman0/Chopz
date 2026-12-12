@@ -76,10 +76,10 @@ The production URL must also be listed in Supabase under Authentication > URL Co
 
 Colour design tokens live in `src/styles/tokens.css`, in two layers:
 
-- **Palette**: the brand swatches (Gotham, Lip Gloss, Blowing Kisses, Ballerina, Tussie-Mussie, Mega Metal Mecha) plus three darker shades added for text (Espresso, Smoky Mauve, Berry).
-- **Semantic tokens**: what a colour is for. Components use only these, as Tailwind classes such as `bg-bg`, `bg-surface`, `text-text`, `text-text-muted`, `bg-accent text-on-accent`, `border-border`.
+- **Palette**: the brand swatches (Gotham, Lip Gloss, Blowing Kisses, Ballerina, Tussie-Mussie, Mega Metal Mecha, Rosy Brown, Pale Violet Red) plus two darker shades added for text (Espresso, Smoky Mauve).
+- **Semantic tokens**: what a colour is for. Components use only these, as Tailwind classes such as `bg-bg`, `bg-surface`, `text-text`, `text-text-muted`, `bg-accent text-on-accent`, `bg-accent-alt text-on-accent-alt`, `border-border`. The accents are fills for buttons and highlights, not text colours, because they are too light to read on the pinks.
 
-To change the colours, edit the hex values in the palette, or point a semantic token at another palette colour. `src/styles/tokens.test.ts` fails if text, muted text or the accent drops below WCAG AA contrast (4.5:1) on any background.
+To change the colours, edit the hex values in the palette, or point a semantic token at another palette colour. `src/styles/tokens.test.ts` fails if text, muted text, or the text on an accent drops below WCAG AA contrast (4.5:1) on any background.
 
 ## Folder structure
 
